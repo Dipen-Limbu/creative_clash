@@ -132,12 +132,66 @@
 
         <p id="quizResult"></p>
     </section>
+    <!-- ================= FORM SECTION (CENTERED) ================= -->
+    <div class="container">
+        <h1>Cyber Awareness Quiz</h1>
 
-<button id="reportBtn" class="report-btn">
-    Report Cyber Crime
-</button>
+        <form id="quizForm">
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
 
-   
+            <label for="q1">1. What is phishing?</label>
+            <select id="q1" required>
+                <option value="">--Select--</option>
+                <option value="wrong">A type of computer virus</option>
+                <option value="correct">A scam to steal personal information</option>
+                <option value="wrong2">A way to encrypt files</option>
+            </select>
+
+            <label for="q2">2. How often should you update your password?</label>
+            <select id="q2" required>
+                <option value="">--Select--</option>
+                <option value="wrong">Never</option>
+                <option value="correct">Regularly, at least every 3–6 months</option>
+                <option value="wrong2">Only when your account is hacked</option>
+            </select>
+
+            <label for="q3">3. Which is a strong password?</label>
+            <select id="q3" required>
+                <option value="">--Select--</option>
+                <option value="wrong">123456</option>
+                <option value="correct">P@ssw0rd!2026</option>
+                <option value="wrong2">password</option>
+            </select>
+
+            <button type="submit">Submit Quiz</button>
+        </form>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <!-- Modal Trigger Button -->
+    <button class="btn-open-modal">Open Modal</button>
+
+    <!-- Modal -->
+   <!-- ================= SUBSCRIBE MODAL ================= -->
+<button class="btn-open-modal">Subscribe to Updates</button>
+
+<div class="custom-modal">
+    <div class="custom-modal-content">
+        <span class="btn-close-modal">&times;</span>
+        
+        <h2>Stay Updated 🔔</h2>
+        <p>Get the latest Cyber Safety tips and Digital Rights updates in Nepal.</p>
+
+        <form class="modal-form">
+            <input type="text" class="modal-name" placeholder="Your Name" required>
+            <input type="email" class="modal-email" placeholder="Email Address" required>
+            <button type="submit" class="modal-submit-btn">Subscribe Now</button>
+        </form>
+
+        <div class="modal-success-message"></div>
+    </div>
 </div>
     <!-- ================= FOOTER ================= -->
     <footer>

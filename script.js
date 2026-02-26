@@ -91,3 +91,121 @@ revealElements.forEach(el => {
 
 window.addEventListener("scroll", revealOnScroll);
 revealOnScroll();
+
+const quizForm = document.getElementById("quizForm");
+
+if (quizForm) {
+    quizForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const q1 = document.getElementById("q1").value;
+        const q2 = document.getElementById("q2").value;
+        const q3 = document.getElementById("q3").value;
+        const resultDiv = document.getElementById("result");
+
+        let score = 0;
+        if (q1 === "correct") score++;
+        if (q2 === "correct") score++;
+        if (q3 === "correct") score++;
+
+        resultDiv.style.display = "block";
+
+        let message = `✅ Quiz Submitted Successfully, ${name}! <br> Your Score: ${score}/3 <br><br>`;
+
+        if (score === 3) {
+            resultDiv.style.backgroundColor = "#d1fae5";
+            resultDiv.style.color = "#065f46";
+            message += "Excellent! You are highly cyber aware. 🎉";
+        } 
+        else if (score === 2) {
+            resultDiv.style.backgroundColor = "#fef3c7";
+            resultDiv.style.color = "#92400e";
+            message += "Good job! Keep improving 👍";
+        } 
+        else {
+            resultDiv.style.backgroundColor = "#fee2e2";
+            resultDiv.style.color = "#991b1b";
+            message += "Please review cyber safety tips ⚠";
+        }
+
+        resultDiv.innerHTML = message;
+        resultDiv.scrollIntoView({ behavior: "smooth" });
+
+        quizForm.reset();
+    });
+}
+
+// ================= MODAL JS =================
+
+
+// Modal form submit
+const modalForm = document.querySelector('.modal-form');
+modalForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = modalForm.querySelector('.modal-name').value;
+    const email = modalForm.querySelector('.modal-email').value;
+    alert(`Thank you ${name}!\nYou are subscribed with ${email}`);
+    modalForm.reset();
+    customModal.style.display = 'none';
+});
+
+const toggleInput = document.querySelector('.toggle-input');
+toggleInput.addEventListener('change', () => {
+    if(toggleInput.checked){
+        alert("Notifications Enabled ✅");
+    } else {
+        alert("Notifications Disabled ❌");
+    }
+});
+
+// ================= FORM QUIZ LOGIC =================
+
+document.getElementById("quizForm").addEventListener("submit", function(e) {
+    e.preventDefault(); // stop page reload
+
+    const name = document.getElementById("name").value.trim();
+    const q1 = document.getElementById("q1").value;
+    const q2 = document.getElementById("q2").value;
+    const q3 = document.getElementById("q3").value;
+    const resultDiv = document.getElementById("result");
+
+    let score = 0;
+
+    if (q1 === "correct") score++;
+    if (q2 === "correct") score++;
+    if (q3 === "correct") score++;
+
+    // Success Message + Result
+    resultDiv.style.display = "block";
+    resultDiv.style.padding = "15px";
+    resultDiv.style.borderRadius = "10px";
+    resultDiv.style.marginTop = "20px";
+    resultDiv.style.fontWeight = "600";
+
+    let message = `✅ Quiz Submitted Successfully, ${name}! <br> Your Score: ${score}/3 <br><br>`;
+
+    if (score === 3) {
+        resultDiv.style.backgroundColor = "#d1fae5";
+        resultDiv.style.color = "#065f46";
+        message += "Excellent! You are highly cyber aware. 🎉";
+    } 
+    else if (score === 2) {
+        resultDiv.style.backgroundColor = "#fef3c7";
+        resultDiv.style.color = "#92400e";
+        message += "Good job! Keep improving your cyber knowledge 👍";
+    } 
+    else {
+        resultDiv.style.backgroundColor = "#fee2e2";
+        resultDiv.style.color = "#991b1b";
+        message += "You need more awareness. Review the safety tips above ⚠";
+    }
+
+    resultDiv.innerHTML = message;
+
+    // Scroll to result smoothly
+    resultDiv.scrollIntoView({ behavior: "smooth" });
+
+    // Reset form after submission
+    document.getElementById("quizForm").reset();
+});
